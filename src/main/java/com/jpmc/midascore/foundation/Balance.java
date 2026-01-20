@@ -1,0 +1,40 @@
+package com.jpmc.midascore.foundation;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.persistence.Embeddable;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+@Embeddable
+public class Balance {
+    private float amount;
+
+    public Balance() {
+    }
+
+    public Balance(float amount) {
+        this.amount = amount;
+    }
+
+    public float getAmount() {
+        return amount;
+    }
+
+    public void setAmount(float amount) {
+        this.amount = amount;
+    }
+
+    public Balance withdraw(float amount) {
+        this.amount -= amount;
+        return this;
+    }
+
+    public Balance deposit(float amount) {
+        this.amount += amount;
+        return this;
+    }
+
+    @Override
+    public String toString() {
+        return "Balance {amount=" + amount + "}";
+    }
+}
